@@ -2,13 +2,18 @@
 
 A full-stack machine learning application that predicts real estate prices across Bangalore, India.
 
-## Overview
-
-A web application that predicts home prices using a Scikit-learn Linear Regression model, with a Flask REST API, an Nginx reverse proxy and a responsive frontend for querying property values.
+> **Live Deployments:**
+> * **Production API & App:** [home-prices-api.duckdns.org](https://home-prices-api.duckdns.org/)
 
 ---
 
-### Architecture
+## Overview
+
+Home Price Suite provides data-driven residential real estate valuation across Bangalore neighborhoods. The system pairs an optimized Scikit-learn Linear Regression model with a Flask REST API and an interactive browser frontend. By engineering location one-hot encodings, square footage normalization, and room count parameters, the platform delivers instant valuation estimates in Lakh Rupees for prospective buyers and real estate professionals.
+
+---
+
+## Architecture Overview
 
 ```mermaid
 graph TD
@@ -38,36 +43,48 @@ graph TD
     class D logic;
 ```
 
+---
+
 ## Features
 
-|                             |                                                                          |
-| --------------------------- | ------------------------------------------------------------------------ |
+| Feature | Description |
+| ------- | ----------- |
 | **Machine Learning Engine** | Custom-trained Scikit-Learn Linear Regression model for price estimation |
-| **RESTful API**             | Structured JSON endpoints consumable by web, mobile, or desktop clients  |
-| **Web Interface**           | Fully responsive browser UI built with HTML, CSS, and jQuery             |
-| **Production Ready**        | Nginx-backed routing and static file delivery                            |
+| **RESTful API** | Structured JSON endpoints consumable by web, mobile, or third-party integrations |
+| **Responsive Web Interface** | Interactive client UI built with HTML5, CSS3, and jQuery |
+| **Reverse Proxy Routing** | Production Nginx configuration handling SSL termination and API forwarding |
+| **Automated CI/CD** | GitHub Actions workflow automating remote container builds and deployments to AWS EC2 |
 
 ---
 
-## Tech Stack
+## Technology Stack
 
-**Machine Learning** - Scikit-Learn · NumPy · Pandas
-**Backend** - Python · Flask
-**Frontend** - HTML5 · CSS3 · Vanilla JavaScript (jQuery)
-**Web Server** - Nginx
+| Component | Technology |
+| --------- | ---------- |
+| Machine Learning | Scikit-Learn, NumPy, Pandas |
+| Backend API | Python, Flask, Gunicorn |
+| Frontend | HTML5, CSS3, JavaScript (jQuery) |
+| Web Server | Nginx |
+| DevOps & Cloud | Docker, Docker Compose, AWS EC2, GitHub Actions |
+| Testing & Linting | pytest, ruff |
 
 ---
 
-## Directory Structure
+## Project Structure
 
 ```
 Home-Prices-Suite/
-│
-├── client/               # HTML/CSS/JS frontend UI
-├── model/                # Dataset, training notebook and script
-├── nginx_files/          # Nginx reverse proxy configurations
-├── server/               # Flask REST API (server.py, util.py)
-└── README.md             # You are here
+├── client/                 # HTML/CSS/JS frontend application
+├── model/                  # Training notebooks, raw datasets, and pickle artifacts
+├── nginx_files/            # Nginx server configuration templates
+├── server/                 # Flask REST service (server.py, util.py)
+├── tests/                  # Automated pytest suite
+│   ├── conftest.py
+│   └── test_prices.py
+├── docker-compose.yml      # Multi-container orchestration
+├── Dockerfile              # Flask application container definition
+├── requirements.txt        # Server Python dependencies
+└── README.md
 ```
 
 ---
@@ -76,11 +93,10 @@ Home-Prices-Suite/
 
 ### Prerequisites
 
+- Python 3.10+
 - Docker and Docker Compose (Recommended) OR Python 3.x and Nginx
 
 ### 1. Run with Docker (Recommended)
-
-The easiest way to run the application is using Docker. It automatically builds the Python environment, runs the Gunicorn server, and exposes port `5000`.
 
 ```bash
 git clone https://github.com/Shashank17singh/Home-Prices-Suite.git
@@ -89,65 +105,36 @@ cd Home-Prices-Suite
 docker-compose up -d --build
 ```
 
-The API will now be listening on `http://localhost:5000`.
+The API service will start on `http://localhost:5000`.
 
-### 2. Manual Setup (Without Docker)
-
-Clone the repository and move into the `server` folder:
+### 2. Manual Local Setup
 
 ```bash
 git clone https://github.com/Shashank17singh/Home-Prices-Suite.git
 cd Home-Prices-Suite/server
-```
-
-Install the required libraries:
-
-```bash
 pip install -r requirements.txt
-```
-
-Run the server:
-
-```bash
 python server.py
 ```
 
-The server loads the ML artifacts and listens on port `5000`.
+### 3. Nginx Configuration
 
-### Configure Nginx
-
-To serve the frontend and proxy API requests, update your local `nginx.conf` server block (a reference config is also in `nginx_files/`):
+To serve the frontend and route `/api/` traffic to Flask:
 
 ```nginx
 server {
     listen       80;
     server_name  localhost;
 
-    # Serve Frontend UI
     location / {
-        root   "/path/to/Home-Prices-Suite/client"; # Update this path!
+        root   "/path/to/Home-Prices-Suite/client";
         index  app.html index.html index.htm;
     }
 
-    # Proxy API requests to Flask
     location /api/ {
         proxy_pass http://127.0.0.1:5000;
     }
 }
 ```
-
-Reload Nginx (`nginx -s reload`) and open `http://localhost` in your browser.
-
----
-
-## CI/CD Pipeline
-
-This project includes a fully automated deployment pipeline using **GitHub Actions**.
-Whenever changes are pushed to the `main` branch, the `.github/workflows/deploy.yml` workflow automatically:
-
-1. Connects to the AWS EC2 instance via SSH.
-2. Pulls the latest code.
-3. Builds and restarts the Docker containers.
 
 ---
 
@@ -171,12 +158,12 @@ Calculates the estimated price in Lakh Rupees.
 
 **Form Data Parameters**
 
-| Parameter    | Type   | Description          |
-| ------------ | ------ | -------------------- |
-| `total_sqft` | float  | Total square footage |
-| `bhk`        | int    | Number of bedrooms   |
-| `bath`       | int    | Number of bathrooms  |
-| `location`   | string | Neighborhood name    |
+| Parameter | Type | Description |
+| --------- | ---- | ----------- |
+| `total_sqft` | float | Total square footage |
+| `bhk` | int | Number of bedrooms |
+| `bath` | int | Number of bathrooms |
+| `location` | string | Neighborhood name |
 
 **Response**
 
@@ -188,12 +175,43 @@ Calculates the estimated price in Lakh Rupees.
 
 ---
 
+## Running the Tests
+
+Execute the unit test suite:
+
+```bash
+pytest tests/
+```
+
+Run static code analysis:
+
+```bash
+ruff check .
+```
+
 ---
 
 ## Deployment
 
-- **Dashboard URL:** https://home-prices-api.duckdns.org/
+The platform is containerized using Docker and deployed on an AWS EC2 instance:
+
+```bash
+docker-compose up -d --build
+```
+
+Live deployment is accessible at [home-prices-api.duckdns.org](https://home-prices-api.duckdns.org/).
+
+Continuous Deployment is managed through `.github/workflows/deploy.yml`, which triggers on pushes to `main`, pulls the latest commit on EC2 via SSH, and restarts the container stack.
 
 ---
 
+## Known Limitations
 
+- Model weights are optimized specifically for historical Bangalore housing transactions and do not generalize to other metropolitan property markets without localized retraining.
+- Outlier filtering removes listings with extreme square-footage-to-BHK ratios, which may omit non-standard architectural layouts.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
