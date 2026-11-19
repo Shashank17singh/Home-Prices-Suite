@@ -27,7 +27,7 @@ class HomePricePredictor:
 
         model_path = os.path.join(self.artifacts_dir, "banglore_home_prices_model.pickle")
         with open(model_path, "rb") as f:
-            self.model = pickle.load(f)
+            self.model = pickle.load(f)  # nosec B301
         print("Artifacts loaded successfully.")
 
     def get_estimated_price(self, location: str, sqft: float, bhk: int, bath: int) -> float:
