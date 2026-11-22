@@ -205,10 +205,10 @@ Continuous Deployment is managed through `.github/workflows/deploy.yml`, which t
 
 ---
 
-## Known Limitations
+## Operational Considerations & Limitations
 
-- Model weights are optimized specifically for historical Bangalore housing transactions and do not generalize to other metropolitan property markets without localized retraining.
-- Outlier filtering removes listings with extreme square-footage-to-BHK ratios, which may omit non-standard architectural layouts.
+- **Geographic Domain Calibration**: The regression models are calibrated on residential transactions within the Bangalore metropolitan region; applying the valuation engine to other real estate markets requires localized training data.
+- **Outlier Filtering Boundaries**: Data cleaning pipelines filter extreme property configurations (such as anomalous square-footage-to-BHK ratios) to preserve regression stability.
 
 ---
 
