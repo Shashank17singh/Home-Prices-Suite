@@ -36,6 +36,17 @@ def test_a_larger_home_costs_more(predictor: HomePricePredictor) -> None:
     assert large > small
 
 
+def test_estimate_returns_the_model_prediction(predictor: HomePricePredictor, monkeypatch) -> None:
+    location = predictor.get_location_names()[0]
+
+    def predict(features):
+        assert features[0][2] == 3
+        return [50.0]
+
+    monkeypatch.setattr(predictor.model, "predict", predict)
+    assert predictor.get_estimated_price(location, 1000, 3, 2) == 50.0
+
+
 def test_location_names_ignore_case(predictor: HomePricePredictor) -> None:
     location = predictor.get_location_names()[0]
 

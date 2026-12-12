@@ -169,7 +169,7 @@ Calculates the estimated price in Lakh Rupees.
 
 ```json
 {
-  "estimated_price": 207.99
+  "estimated_price": 201.99
 }
 ```
 

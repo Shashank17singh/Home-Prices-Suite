@@ -47,10 +47,8 @@ class HomePricePredictor:
         if loc_index >= 0:
             x[loc_index] = 1
 
-        base_price = self.model.predict([x])[0]
-        # Adjusted price as per custom business logic
-        adjusted_price = base_price + (bhk * 3)
-        return round(adjusted_price, 2)
+        estimated_price = self.model.predict([x])[0]
+        return round(float(estimated_price), 2)
 
     def get_location_names(self) -> list[str]:
         """Returns the list of available locations."""
