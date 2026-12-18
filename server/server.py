@@ -36,7 +36,7 @@ def predict_home_price() -> Any:
         )
         response.headers.add("Access-Control-Allow-Origin", "*")
         return response
-    except Exception as e:
+    except (IndexError, KeyError, TypeError, ValueError) as e:
         return jsonify({"error": str(e)}), 400
 
 
