@@ -1,6 +1,6 @@
-from flask import Flask, request, jsonify
-from flask_cors import CORS
 import util
+from flask import Flask, jsonify, request
+from flask_cors import CORS
 
 app = Flask(__name__)
 CORS(app)
@@ -31,7 +31,7 @@ def predict_home_price():
         })
         response.headers.add('Access-Control-Allow-Origin', '*')
         return response
-    except Exception as e:
+    except (IndexError, KeyError, TypeError, ValueError) as e:
         return jsonify({'error': str(e)}), 400
 
 if __name__ == "__main__":
