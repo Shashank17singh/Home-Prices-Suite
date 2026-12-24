@@ -7,9 +7,15 @@ A full-stack machine learning application that predicts real estate prices acros
 
 ---
 
+## Verified scope and validation
+
+- **Functional / data scope:** The committed [Bengaluru housing CSV](model/bengaluru_house_prices.csv) contains **13,320 data rows** before cleaning. The fitted [feature schema](server/artifacts/columns.json) contains 244 input columns (3 numeric inputs and 241 location indicators).
+- **Automated validation:** 10 pytest tests passed ([GitHub Actions run, 2026-12-18](https://github.com/Shashank17singh/Home-Prices-Suite/actions/runs/50376107661), commit `85bfcaf`). No measured statement or branch coverage percentage was verified.
+- **Measurement limits:** The row count is the raw file, not the number used to fit the model. No independently reproduced held-out error or request-latency measurement is available in this audit.
+
 ## Overview
 
-Home Price Suite provides data-driven residential real estate valuation across Bangalore neighborhoods. The system pairs an optimized Scikit-learn Linear Regression model with a Flask REST API and an interactive browser frontend. By engineering location one-hot encodings, square footage normalization, and room count parameters, the platform delivers instant valuation estimates in Lakh Rupees for prospective buyers and real estate professionals.
+Home Price Suite provides data-driven residential real estate valuation across Bangalore neighborhoods. The system pairs an optimized Scikit-learn Linear Regression model with a Flask REST API and an interactive browser frontend. By engineering location one-hot encodings, square footage normalization, and room count parameters, the platform delivers valuation estimates in Lakh Rupees for prospective buyers and real estate professionals.
 
 ---
 
