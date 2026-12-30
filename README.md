@@ -1,6 +1,19 @@
-# Home Price Suite
+<div align="center">
 
-A full-stack machine learning application that predicts real estate prices across Bangalore, India.
+# Home Price Suite - Bangalore Real Estate Valuation
+
+**A full-stack machine learning application that predicts real estate prices across Bangalore using Scikit-learn, Flask, Docker, and AWS EC2**
+
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Linear%20Regression-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-REST%20API-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-AWS%20EC2-009639?style=for-the-badge&logo=nginx&logoColor=white)
+
+</div>
+
+---
+
+![Home Price Suite System Architecture](Home-Prices-Suite.jpg)
 
 > **Live Deployments:**
 > * **Production API & App:** [home-prices-api.duckdns.org](https://home-prices-api.duckdns.org/)
